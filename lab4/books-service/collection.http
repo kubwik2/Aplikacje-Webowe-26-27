@@ -31,3 +31,7 @@ GET {{baseUrl}}/api/books/1
 ### 5. Usunięcie książki o id = 1 (wymaga tokenu)
 DELETE {{baseUrl}}/api/books/1
 Authorization: Bearer {{token}}
+
+### 6.
+DELETE {{baseUrl}}/api/books/2
+Authorization: Bearer {{token}}
