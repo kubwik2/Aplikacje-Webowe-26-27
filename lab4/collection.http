@@ -1,64 +1,77 @@
-@id=2
-@username="admin"
-@password="Test1234!"
-@token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJwdWJsaWNfaWQiOiJhZG1pbiJ9.78uYrFMz2fZgSGkgs4mbti-PjyspqHDzhiVQ8TmlWx4
+@usersUrl = http://localhost:3003
+@booksUrl = http://localhost:3001
+@ordersUrl = http://localhost:3002
+@token = {{login.response.body.token}}
 
-####################################
-# Login
-####################################
-POST http://127.0.0.1:5000/login
+### ================= SERWIS 3: UŻYTKOWNICY =================
+
+### Rejestracja użytkownika
+POST {{usersUrl}}/api/register
 Content-Type: application/json
 
 {
-    "username": {{username}},
-    "password": {{password}}
+  "email": "jan@example.com",
+  "password": "tajnehaslo123"
 }
 
+### Logowanie użytkownika (zapisuje token do zmiennej)
+# @name login
+POST {{usersUrl}}/api/login
+Content-Type: application/json
 
-####################################
-# Get all posts
-####################################
-GET http://127.0.0.1:5000/posts
+{
+  "email": "jan@example.com",
+  "password": "tajnehaslo123"
+}
 
-####################################
-# Get post by id
-####################################
-GET http://127.0.0.1:5000/posts/{{id}}
+### ================= SERWIS 1: KSIĄŻKI =================
 
+### Lista wszystkich książek
+GET {{booksUrl}}/api/books
 
-####################################
-# Add post
-####################################
-POST http://127.0.0.1:5000/posts
+### Dodanie nowej książki (wymaga JWT)
+POST {{booksUrl}}/api/books
+Content-Type: application/json
 Authorization: Bearer {{token}}
-Content-Type: application/json
 
 {
-    "title": "Adding next",
-    "content": "Some content here"
+  "title": "Lalka",
+  "author": "Bolesław Prus",
+  "year": 1890
 }
 
-####################################
-# Edit post
-####################################
-PUT http://127.0.0.1:5000/posts/{{id}}
+### Pobranie konkretnej książki
+GET {{booksUrl}}/api/books/12
+
+### Usunięcie książki (wymaga JWT)
+DELETE {{booksUrl}}/api/books/12
 Authorization: Bearer {{token}}
+
+### ================= SERWIS 2: ZAMÓWIENIA =================
+
+### Dodanie zamówienia (wymaga JWT, sprawdza bookId w Serwisie 1)
+POST {{ordersUrl}}/api/orders
 Content-Type: application/json
-
-{
-    "title": "Adding nextxxxxxx",
-    "content": "Some content here"
-}
-
-
-####################################
-# Delete post
-####################################
-DELETE  http://127.0.0.1:5000/posts/{{id}}
 Authorization: Bearer {{token}}
-Content-Type: application/json
 
 {
-    "title": "Adding nextxxxxxx",
-    "content": "Some content here"
+  "userId": 1,
+  "bookId": 9,
+  "quantity": 2
 }
+
+### Lista zamówień użytkownika
+GET {{ordersUrl}}/api/orders/1
+
+### Aktualizacja zamówienia (wymaga JWT)
+PATCH {{ordersUrl}}/api/orders/2
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "quantity": 5
+}
+
+### Usunięcie zamówienia (wymaga JWT)
+DELETE {{ordersUrl}}/api/orders/1
+Authorization: Bearer {{token}}
