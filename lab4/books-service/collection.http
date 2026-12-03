@@ -1,0 +1,33 @@
+@baseUrl = http://localhost:3001
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc5NjMzMjY4OH0.LVLXPOnXoNWkNt8rfKi9QDUAxeMjbrujJ3nWFJF45d8
+
+### 1. Lista książek (na start pusta: [])
+GET {{baseUrl}}/api/books
+
+### 2. Próba dodania BEZ tokenu (powinno zwrócić 401)
+POST {{baseUrl}}/api/books
+Content-Type: application/json
+
+{
+  "title": "Wiedźmin",
+  "author": "Andrzej Sapkowski",
+  "year": 1993
+}
+
+### 3. Dodanie książki Z tokenem (powinno zwrócić 201 i {"id": 1})
+POST {{baseUrl}}/api/books
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Wiedźmin",
+  "author": "Andrzej Sapkowski",
+  "year": 1993
+}
+
+### 4. Pobranie konkretnej książki (id = 1)
+GET {{baseUrl}}/api/books/1
+
+### 5. Usunięcie książki o id = 1 (wymaga tokenu)
+DELETE {{baseUrl}}/api/books/1
+Authorization: Bearer {{token}}
