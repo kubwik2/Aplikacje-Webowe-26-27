@@ -1,0 +1,47 @@
+@usersUrl = http://localhost:3003
+@booksUrl = http://localhost:3001
+@ordersUrl = http://localhost:3002
+
+### 1. Rejestracja użytkownika (zwróci 201 i {"id": 1})
+POST {{usersUrl}}/api/register
+Content-Type: application/json
+
+{
+  "email": "jan@example.com",
+  "password": "tajnehaslo123"
+}
+
+### 2. Logowanie użytkownika (zwróci 200 i {"token": "..."})
+# @name login
+POST {{usersUrl}}/api/login
+Content-Type: application/json
+
+{
+  "email": "jan@example.com",
+  "password": "tajnehaslo123"
+}
+
+### Zapisujemy token z odpowiedzi powyższego zapytania
+@token = {{login.response.body.token}}
+
+### 3. Dodanie książki w Serwisie 1 z prawdziwym tokenem
+POST {{booksUrl}}/api/books
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Lalka",
+  "author": "Bolesław Prus",
+  "year": 1890
+}
+
+### 4. Złożenie zamówienia w Serwisie 2 (sprawdzi bookId=1 w Serwisie 1)
+POST {{ordersUrl}}/api/orders
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "userId": 1,
+  "bookId": 1,
+  "quantity": 3
+}
