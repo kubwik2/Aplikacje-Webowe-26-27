@@ -1,10 +1,10 @@
 import "./components/koszyk/NowyKoszyk";
-import StudentManager from "./components/studenci/StudentManager";
+import Odliczanie from "./components/efekty/Odliczanie";
 
 function App() {
   return (
     <div>
-      <StudentManager></StudentManager>
+      <Odliczanie></Odliczanie>
     </div>
   );
 }
