@@ -1,10 +1,10 @@
 import "./components/koszyk/NowyKoszyk";
-import Odliczanie from "./components/efekty/Odliczanie";
+import Komentarze from "./components/produkty/Komentarze";
 
 function App() {
   return (
     <div>
-      <Odliczanie></Odliczanie>
+      <Komentarze></Komentarze>
     </div>
   );
 }
