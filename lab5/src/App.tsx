@@ -1,8 +1,12 @@
 import "./components/koszyk/NowyKoszyk";
-import Koszyk from "./components/koszyk/Koszyk";
+import NowyLicznik from "./components/liczniki/NowyLicznik";
 
 function App() {
-  return <Koszyk></Koszyk>;
+  return (
+    <div>
+      <NowyLicznik></NowyLicznik>
+    </div>
+  );
 }
 
 export default App;
