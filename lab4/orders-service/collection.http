@@ -1,0 +1,40 @@
+@ordersUrl = http://localhost:3002
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc5NjMzMjY4OH0.LVLXPOnXoNWkNt8rfKi9QDUAxeMjbrujJ3nWFJF45d8
+
+### 1. Próba zamówienia nieistniejącej książki (powinno zwrócić 404)
+POST {{ordersUrl}}/api/orders
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "userId": 1,
+  "bookId": 999,
+  "quantity": 2
+}
+
+### 2. Dodanie zamówienia na istniejącą książkę id=1 (powinno zwrócić 201)
+POST {{ordersUrl}}/api/orders
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "userId": 1,
+  "bookId": 8,
+  "quantity": 2
+}
+
+### 3. Lista zamówień użytkownika o userId=1
+GET {{ordersUrl}}/api/orders/1
+
+### 4. Zmiana ilości w zamówieniu id=1 przez PATCH
+PATCH {{ordersUrl}}/api/orders/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "quantity": 5
+}
+
+### 5. Usunięcie zamówienia id=1
+DELETE {{ordersUrl}}/api/orders/1
+Authorization: Bearer {{token}}

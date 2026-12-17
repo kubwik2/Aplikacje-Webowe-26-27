@@ -1,0 +1,77 @@
+@usersUrl = http://localhost:3003
+@booksUrl = http://localhost:3001
+@ordersUrl = http://localhost:3002
+@token = {{login.response.body.token}}
+
+### ================= SERWIS 3: UŻYTKOWNICY =================
+
+### Rejestracja użytkownika
+POST {{usersUrl}}/api/register
+Content-Type: application/json
+
+{
+  "email": "jan@example.com",
+  "password": "tajnehaslo123"
+}
+
+### Logowanie użytkownika (zapisuje token do zmiennej)
+# @name login
+POST {{usersUrl}}/api/login
+Content-Type: application/json
+
+{
+  "email": "jan@example.com",
+  "password": "tajnehaslo123"
+}
+
+### ================= SERWIS 1: KSIĄŻKI =================
+
+### Lista wszystkich książek
+GET {{booksUrl}}/api/books
+
+### Dodanie nowej książki (wymaga JWT)
+POST {{booksUrl}}/api/books
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Lalka",
+  "author": "Bolesław Prus",
+  "year": 1890
+}
+
+### Pobranie konkretnej książki
+GET {{booksUrl}}/api/books/12
+
+### Usunięcie książki (wymaga JWT)
+DELETE {{booksUrl}}/api/books/12
+Authorization: Bearer {{token}}
+
+### ================= SERWIS 2: ZAMÓWIENIA =================
+
+### Dodanie zamówienia (wymaga JWT, sprawdza bookId w Serwisie 1)
+POST {{ordersUrl}}/api/orders
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "userId": 1,
+  "bookId": 9,
+  "quantity": 2
+}
+
+### Lista zamówień użytkownika
+GET {{ordersUrl}}/api/orders/1
+
+### Aktualizacja zamówienia (wymaga JWT)
+PATCH {{ordersUrl}}/api/orders/2
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "quantity": 5
+}
+
+### Usunięcie zamówienia (wymaga JWT)
+DELETE {{ordersUrl}}/api/orders/1
+Authorization: Bearer {{token}}
