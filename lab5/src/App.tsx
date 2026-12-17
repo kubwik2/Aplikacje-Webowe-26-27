@@ -1,10 +1,10 @@
 import "./components/koszyk/NowyKoszyk";
-import Aktualizacja from "./components/inne/Aktualizacja";
+import StudentManager from "./components/studenci/StudentManager";
 
 function App() {
   return (
     <div>
-      <Aktualizacja></Aktualizacja>
+      <StudentManager></StudentManager>
     </div>
   );
 }
